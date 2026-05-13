@@ -23,5 +23,5 @@ test('stack can store and return an object reference', () => {
     stack.push(item);
 
     expect(stack.peek()).toBe(item);
-    expect(stack.pop()).toBe({ name: "Amers testobjekt", points: 7 });
+    expect(stack.pop()).toBe(item);
 });
