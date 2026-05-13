@@ -44,7 +44,6 @@ test('Popping after pushing should show the pushed value in an alert', async () 
     let alert = await driver.switchTo().alert();
     let alertText = await alert.getText();
 
-    expect(alertText).toEqual("Tog bort FEL VÄRDE");
-
+    expect(alertText).toEqual("Tog bort Kiwi från Selenium");
     await alert.accept();
 });
