@@ -30,3 +30,21 @@ describe('Clicking "Pusha till stacken"', () => {
         await alert.accept();
     });
 });
+test('Popping after pushing should show the pushed value in an alert', async () => {
+    let push = await driver.findElement(By.id('push'));
+    await push.click();
+
+    let prompt = await driver.switchTo().alert();
+    await prompt.sendKeys("Kiwi från Selenium");
+    await prompt.accept();
+
+    let pop = await driver.findElement(By.id('pop'));
+    await pop.click();
+
+    let alert = await driver.switchTo().alert();
+    let alertText = await alert.getText();
+
+    expect(alertText).toEqual("Tog bort FEL VÄRDE");
+
+    await alert.accept();
+});
