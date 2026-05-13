@@ -17,3 +17,11 @@ test('peek on stack with two or more elements returns the top element', () => {
     expect(stack.peek()).toBeDefined();
     expect(stack.peek()).toBe(42);
 });
+test('stack can store and return an object reference', () => {
+    const item = { name: "Amers testobjekt", points: 7 };
+
+    stack.push(item);
+
+    expect(stack.peek()).toBe(item);
+    expect(stack.pop()).toBe({ name: "Amers testobjekt", points: 7 });
+});
