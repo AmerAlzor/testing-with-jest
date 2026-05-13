@@ -18,3 +18,11 @@ exports.peek = function () {
     return _.last(stack);
 }
 }
+
+test('pop removes and returns the top element from the stack', () => {
+    stack.push("första");
+    stack.push("andra");
+
+    expect(stack.pop()).toBe("andra");
+    expect(stack.peek()).toBe("första");
+});

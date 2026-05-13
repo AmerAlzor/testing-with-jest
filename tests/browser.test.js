@@ -30,3 +30,28 @@ describe('Clicking "Pusha till stacken"', () => {
         await alert.accept();
     });
 });
+
+describe('Clicking "Poppa stacken!" after pushing two values', () => {
+    it('should show the new top value after popping', async () => {
+        let push = await driver.findElement(By.id('push'));
+
+        await push.click();
+        let firstAlert = await driver.switchTo().alert();
+        await firstAlert.sendKeys("Äpple");
+        await firstAlert.accept();
+
+        await push.click();
+        let secondAlert = await driver.switchTo().alert();
+        await secondAlert.sendKeys("Päron");
+        await secondAlert.accept();
+
+        let pop = await driver.findElement(By.id('pop'));
+        await pop.click();
+
+        let popAlert = await driver.switchTo().alert();
+        await popAlert.accept();
+
+        let stack = await driver.findElement(By.id('top_of_stack')).getText();
+        expect(stack).toEqual("Äpple");
+    });
+});
